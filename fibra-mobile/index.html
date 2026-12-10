@@ -111,11 +111,10 @@ const planList = document.querySelector('#plans');
 const dialog = document.querySelector('dialog');
 
 function render(group) {
-  const initiallyOpen = group === 'fibra' ? 0 : -1;
   const { title, plans } = groups[group];
   document.querySelector('#plans-title').textContent = title;
   planList.innerHTML = plans.map((plan, index) => `
-    <details class="plan${plan.label ? ' featured' : ''}" name="vivo-wallet" ${index === initiallyOpen ? 'open' : ''}>
+    <details class="plan${plan.label ? ' featured' : ''}" name="vivo-wallet" ${index === 0 ? 'open' : ''}>
       <summary>
         <span>
           <span class="label">${plan.label ?? (plan.mobile ? 'Vivo Total' : 'Vivo Fibra')}</span>
