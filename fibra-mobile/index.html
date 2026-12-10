@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivo Fibra Empresas | Esboço mobile</title>
+<style>
+:root{font-family:Arial,sans-serif;color:#211b24;background:#eee8f1;--purple:#609;--pink:#cc1b65}
+*{box-sizing:border-box}
+body{margin:0}
+.shell{max-width:460px;margin:auto;background:#fff;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:19px 20px;color:var(--purple)}
+.brand{font-weight:800;font-size:clamp(18px,6vw,23px);letter-spacing:-.045em;white-space:nowrap}
+.brand span{border-left:1px solid var(--purple);padding-left:8px;margin-left:5px;font-weight:400;letter-spacing:-.04em}
+header small{color:#5c4b64;font-size:11px}
+main{padding:22px 16px 24px;background:var(--purple);color:white}
+h1{font-size:clamp(23px,7vw,28px);font-weight:400;letter-spacing:-.035em;margin:0 0 14px}
+.filters{display:flex;padding:3px;gap:3px;border-radius:25px;background:#4f0078;margin-bottom:18px}
+button{font:inherit;cursor:pointer}
+button,summary{-webkit-tap-highlight-color:transparent}
+.filters button{flex:1;border:0;color:white;background:transparent;border-radius:22px;min-height:41px;font-size:14px;font-weight:700}
+.filters [aria-pressed=true]{background:white;color:var(--purple)}
+.wallet-head{display:flex;justify-content:space-between;align-items:center;margin:0 2px 9px;gap:6px}
+.wallet-head h2{font-size:14px;margin:0}
+.wallet-head span{font-size:12px;color:#f2dff9}
+.plan{position:relative;border-radius:17px;background:white;color:#241a27;border:1px solid #e7d9ee;box-shadow:0 -4px 11px #2d004844;overflow:hidden}
+.plan + .plan{margin-top:-13px}
+.plan summary{cursor:pointer;list-style:none;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto 25px;gap:8px;align-items:center;padding:12px 12px 23px;min-height:77px}
+.plan summary::-webkit-details-marker{display:none}
+.plan:last-child:not([open]) summary{padding-bottom:13px;min-height:68px}
+.plan[open] summary{padding-bottom:10px;min-height:68px}
+.label{display:block;color:#64426e;font-size:11px;font-weight:700;margin-bottom:4px}
+.plan:nth-child(2) .label{color:var(--purple)}
+.speed{font-size:clamp(20px,6vw,26px);letter-spacing:-.05em;font-weight:700;line-height:1}
+.mobile-data{display:block;color:#56385d;font-size:12px;margin-top:4px}
+.price{white-space:nowrap;font-size:clamp(15px,4.5vw,19px);letter-spacing:-.035em;font-weight:700}
+.price small{font-size:10px;font-weight:400;letter-spacing:0}
+.arrow{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#f3e9f8;color:var(--purple)}
+.arrow::before{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.plan[open] .arrow::before{transform:translateY(2px) rotate(225deg)}
+.detail{margin:0 12px 21px;padding-top:10px;border-top:1px solid #eee2f3;animation:reveal .22s ease-out}
+.plan:last-child .detail{margin-bottom:13px}
+@keyframes reveal{from{opacity:0;transform:translateY(-4px)}}
+.detail h3{font-size:13px;margin:0 0 8px;color:#41264c}
+.specs{display:flex;gap:7px;margin:0 0 8px}
+.specs div{flex:1;border-radius:8px;background:#f5edf9;padding:6px 8px}
+dt{color:#644e70;font-size:11px}dd{margin:2px 0 0;font-size:13px;font-weight:700}
+ul{list-style:none;margin:0 0 9px;padding:0;display:grid;gap:5px;font-size:12px;line-height:1.3}
+li::before{content:"✓";color:var(--purple);font-weight:bold;margin-right:6px}
+.actions{display:grid;gap:6px}
+.cta{width:100%;min-height:44px;border:1px solid var(--pink);background:var(--pink);color:white;border-radius:28px;font-weight:700;font-size:13px}
+.secondary{color:var(--purple);background:white;border-color:var(--purple)}
+button:focus-visible,summary:focus-visible{outline:3px solid #ac72d2;outline-offset:-4px}
+.condition{font-size:12px;color:#614c6c;margin:8px 0 0}
+.note{font-size:11px;color:#f2ddfb;line-height:1.4;margin:14px 2px 0}
+footer{padding:20px 20px 24px;color:#58465e;font-size:12px}
+dialog{width:min(350px,calc(100% - 32px));border:0;border-radius:17px;padding:22px;color:#321544}
+dialog::backdrop{background:#280e3aa0}
+dialog h2{margin:0}dialog p{line-height:1.5}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+<div class="shell">
+<header><div class="brand">vivo empresas <span>Fibra</span></div></header>
+<main>
+<h1>Ofertas por tempo limitado ⚡</h1>
+<div class="filters" role="group" aria-label="Tipo de plano">
+<button type="button" aria-pressed="true" aria-controls="plans" data-group="fibra">Vivo Fibra</button>
+<button type="button" aria-pressed="false" aria-controls="plans" data-group="total">Fibra + Pós</button>
+</div>
+<section aria-labelledby="plans-title">
+<div class="wallet-head"><h2 id="plans-title">Planos Vivo Fibra</h2><span>Toque para ver detalhes</span></div>
+<div id="plans"></div>
+<p class="note">Ofertas sujeitas à disponibilidade no endereço.</p>
+</section>
+</main>
+<footer>Esboço interativo · Preços da página de referência</footer>
+</div>
+<dialog aria-labelledby="preview-title">
+<h2 id="preview-title">Plano selecionado</h2>
+<p id="preview-text"></p>
+<form method="dialog"><button class="cta" autofocus>Voltar aos planos</button></form>
+</dialog>
+<script>
+const groups = {
+  fibra: {
+    title: 'Planos Vivo Fibra',
+    plans: [
+      { speed: '400 Mega', price: '79,99', previous: '109,99', perks: ['Instalação grátis'] },
+      { speed: '700 Mega', price: '89,99', label: 'Exclusivo no site', perks: ['Internet com Wi-Fi 6', 'Instalação grátis mediante fidelização'], specs: [['Download', '700 Mbps'], ['Upload', '350 Mbps']] },
+      { speed: '1 Giga', price: '149,99', previous: '199,99', perks: ['Internet com Wi-Fi 6', 'Instalação grátis', 'Gestão financeira com Asaas'] }
+    ]
+  },
+  total: {
+    title: 'Planos Fibra + Pós',
+    plans: [
+      { speed: '600 Mega', mobile: '60 GB', price: '130', perks: ['Vivo Fibra com Wi-Fi 6', '60 GB de Vivo Pós'] },
+      { speed: '700 Mega', mobile: '80 GB', price: '150', perks: ['Vivo Fibra com Wi-Fi 6', '80 GB de Vivo Pós'] },
+      { speed: '1 Giga', mobile: '100 GB', price: '190', perks: ['Vivo Fibra com Wi-Fi 6', '100 GB de Vivo Pós'] }
+    ]
+  }
+};
+const filters = document.querySelectorAll('.filters button');
+const planList = document.querySelector('#plans');
+const dialog = document.querySelector('dialog');
+
+function render(group, initiallyOpen = -1) {
+  const { title, plans } = groups[group];
+  document.querySelector('#plans-title').textContent = title;
+  planList.innerHTML = plans.map((plan, index) => `
+    <details class="plan" name="vivo-wallet" ${index === initiallyOpen ? 'open' : ''}>
+      <summary>
+        <span>
+          <span class="label">${plan.label ?? (plan.mobile ? 'Vivo Total' : 'Vivo Fibra')}</span>
+          <span class="speed">${plan.speed}</span>
+          ${plan.mobile ? `<span class="mobile-data">+ ${plan.mobile} de Pós</span>` : ''}
+        </span>
+        <span class="price">R$ ${plan.price}<small>/mês</small></span>
+        <span class="arrow" aria-hidden="true"></span>
+      </summary>
+      <div class="detail">
+        <h3>O que está incluso</h3>
+        ${plan.specs ? `<dl class="specs">${plan.specs.map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl>` : ''}
+        <ul>${plan.perks.map(perk => `<li>${perk}</li>`).join('')}</ul>
+        <div class="actions"><button type="button" class="cta" data-plan="${index}">Contratar plano</button><button type="button" class="cta secondary" data-plan="${index}">Contratar pelo WhatsApp</button></div>
+        ${plan.previous ? `<p class="condition">De <s>R$ ${plan.previous}</s> por R$ ${plan.price}/mês.</p>` : ''}
+      </div>
+    </details>
+  `).join('');
+
+  planList.querySelectorAll('.cta').forEach(button => {
+    button.addEventListener('click', () => {
+      const plan = plans[Number(button.dataset.plan)];
+      document.querySelector('#preview-text').textContent =
+        `${plan.speed} por R$ ${plan.price}/mês. O fluxo de contratação está representado apenas como demonstração.`;
+      dialog.showModal();
+    });
+  });
+}
+
+filters.forEach(button => {
+  button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
+    render(button.dataset.group);
+  });
+});
+render('fibra');
+</script>
+</html>
