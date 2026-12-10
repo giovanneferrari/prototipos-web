@@ -29,7 +29,7 @@ button,summary{-webkit-tap-highlight-color:transparent}
 .plan:last-child:not([open]) summary{padding-bottom:13px;min-height:68px}
 .plan[open] summary{padding-bottom:10px;min-height:68px}
 .label{display:block;color:#64426e;font-size:11px;font-weight:700;margin-bottom:4px}
-.plan:nth-child(2) .label{color:var(--purple)}
+.plan.featured .label{color:var(--purple)}
 .speed{font-size:clamp(20px,6vw,26px);letter-spacing:-.05em;font-weight:700;line-height:1}
 .mobile-data{display:block;color:#56385d;font-size:12px;margin-top:4px}
 .price{white-space:nowrap;font-size:clamp(15px,4.5vw,19px);letter-spacing:-.035em;font-weight:700}
@@ -48,11 +48,13 @@ ul{list-style:none;margin:0 0 9px;padding:0;display:grid;gap:5px;font-size:12px;
 li::before{content:"✓";color:var(--purple);font-weight:bold;margin-right:6px}
 .actions{display:grid;gap:6px}
 .cta{width:100%;min-height:44px;border:1px solid var(--pink);background:var(--pink);color:white;border-radius:28px;font-weight:700;font-size:13px}
-.secondary{color:var(--purple);background:white;border-color:var(--purple)}
 button:focus-visible,summary:focus-visible{outline:3px solid #ac72d2;outline-offset:-4px}
 .condition{font-size:12px;color:#614c6c;margin:8px 0 0}
 .note{font-size:11px;color:#f2ddfb;line-height:1.4;margin:14px 2px 0}
-footer{padding:20px 20px 24px;color:#58465e;font-size:12px}
+footer{padding:16px 16px calc(16px + env(safe-area-inset-bottom));color:#58465e;font-size:12px}
+footer p{margin:0 2px 12px}
+.whatsapp{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border-radius:28px;background:#08783f;color:white;text-decoration:none;font-size:14px;font-weight:700}
+.whatsapp:focus-visible{outline:3px solid #ac72d2;outline-offset:3px}
 dialog{width:min(350px,calc(100% - 32px));border:0;border-radius:17px;padding:22px;color:#321544}
 dialog::backdrop{background:#280e3aa0}
 dialog h2{margin:0}dialog p{line-height:1.5}
@@ -72,7 +74,13 @@ dialog h2{margin:0}dialog p{line-height:1.5}
 <p class="note">Ofertas sujeitas à disponibilidade no endereço.</p>
 </section>
 </main>
-<footer>Esboço interativo · Preços da página de referência</footer>
+<footer>
+<p>Esboço interativo · Preços da página de referência</p>
+<a class="whatsapp" href="https://api.whatsapp.com/send?phone=5508009419604&amp;text=Tenho%20interesse%20em%20Vivo%20Fibra%20para%20Empresas.">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 11.8a8.8 8.8 0 0 1-13 7.7l-4.6 1.3 1.3-4.5a8.8 8.8 0 1 1 16.3-4.5Z"/><path d="M9 8.5c-1.6 1.5 2.2 5.6 4.1 6.2.9.3 1.6-.3 2.1-1l-2-1.2-.8.7c-1.1-.5-2-1.4-2.5-2.5l.6-.7L9.4 8Z"/></svg>
+Falar pelo WhatsApp
+</a>
+</footer>
 </div>
 <dialog aria-labelledby="preview-title">
 <h2 id="preview-title">Plano selecionado</h2>
@@ -84,8 +92,8 @@ const groups = {
   fibra: {
     title: 'Planos Vivo Fibra',
     plans: [
-      { speed: '400 Mega', price: '79,99', previous: '109,99', perks: ['Instalação grátis'] },
       { speed: '700 Mega', price: '89,99', label: 'Exclusivo no site', perks: ['Internet com Wi-Fi 6', 'Instalação grátis mediante fidelização'], specs: [['Download', '700 Mbps'], ['Upload', '350 Mbps']] },
+      { speed: '400 Mega', price: '79,99', previous: '109,99', perks: ['Instalação grátis'] },
       { speed: '1 Giga', price: '149,99', previous: '199,99', perks: ['Internet com Wi-Fi 6', 'Instalação grátis', 'Gestão financeira com Asaas'] }
     ]
   },
@@ -102,11 +110,12 @@ const filters = document.querySelectorAll('.filters button');
 const planList = document.querySelector('#plans');
 const dialog = document.querySelector('dialog');
 
-function render(group, initiallyOpen = -1) {
+function render(group) {
+  const initiallyOpen = group === 'fibra' ? 0 : -1;
   const { title, plans } = groups[group];
   document.querySelector('#plans-title').textContent = title;
   planList.innerHTML = plans.map((plan, index) => `
-    <details class="plan" name="vivo-wallet" ${index === initiallyOpen ? 'open' : ''}>
+    <details class="plan${plan.label ? ' featured' : ''}" name="vivo-wallet" ${index === initiallyOpen ? 'open' : ''}>
       <summary>
         <span>
           <span class="label">${plan.label ?? (plan.mobile ? 'Vivo Total' : 'Vivo Fibra')}</span>
@@ -120,7 +129,7 @@ function render(group, initiallyOpen = -1) {
         <h3>O que está incluso</h3>
         ${plan.specs ? `<dl class="specs">${plan.specs.map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl>` : ''}
         <ul>${plan.perks.map(perk => `<li>${perk}</li>`).join('')}</ul>
-        <div class="actions"><button type="button" class="cta" data-plan="${index}">Contratar plano</button><button type="button" class="cta secondary" data-plan="${index}">Contratar pelo WhatsApp</button></div>
+        <div class="actions"><button type="button" class="cta" data-plan="${index}">Contratar plano</button></div>
         ${plan.previous ? `<p class="condition">De <s>R$ ${plan.previous}</s> por R$ ${plan.price}/mês.</p>` : ''}
       </div>
     </details>
